@@ -44,6 +44,9 @@ jobs:
         run: python3 zjxc_rss.py -o zjxc.xml
       - name: 生成人民日报评论 RSS
         run: python3 rmrb_comment_rss.py -o rmrb_comment.xml
+      # 精简版：只留 人民时评 / 评论员观察 / 人民论坛，供职测每日阅读
+      - name: 生成人民日报评论·精选栏目 RSS
+        run: python3 rmrb_focus.py -i rmrb_comment.xml -o rmrb_focus.xml
       - name: 生成求是网评 RSS
         run: python3 qs_comment_rss.py -o qs2.xml
 
@@ -65,6 +68,7 @@ jobs:
           cp rmrp.xml          lite/rmrp.xml
           cp zjxc.xml          lite/zjxc.xml
           cp rmrb_comment.xml  lite/rmrb_comment.xml
+          cp rmrb_focus.xml    lite/rmrb_focus.xml
           # qs 用 qs2.xml：lite/qs_comment.xml / lite/qs.xml 都被 CDN 缓存节点锁死
           # （@main / @sha / ?v= 三种写法都只返回旧内容），换全新路径才能回源
           cp qs2.xml           lite/qs2.xml
@@ -82,6 +86,6 @@ jobs:
       - name: 刷新 jsDelivr 缓存
         if: success()
         run: |
-          for f in rmrp.xml zjxc.xml rmrb_comment.xml qs2.xml; do
+          for f in rmrp.xml zjxc.xml rmrb_comment.xml rmrb_focus.xml qs2.xml; do
             curl -s "https://purge.jsdelivr.net/gh/boxiaoyi/rmrp-rss@main/$f" || true
           done
