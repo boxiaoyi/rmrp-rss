@@ -65,7 +65,8 @@ jobs:
       - name: 同步 lite/ 目录
         run: |
           mkdir -p lite
-          cp rmrp.xml          lite/rmrp.xml
+          # rmrp2 是新路径：lite/rmrp.xml 被 jsDelivr 缓存节点锁死，只返回旧版空正文
+          cp rmrp.xml          lite/rmrp2.xml
           cp zjxc.xml          lite/zjxc.xml
           cp rmrb_comment.xml  lite/rmrb_comment.xml
           cp rmrb_focus.xml    lite/rmrb_focus.xml
@@ -87,6 +88,6 @@ jobs:
       - name: 刷新 jsDelivr 缓存
         if: success()
         run: |
-          for f in rmrp.xml zjxc.xml rmrb_comment.xml rmrb_focus.xml qs2.xml qs3.xml; do
+          for f in rmrp.xml rmrp2.xml zjxc.xml rmrb_comment.xml rmrb_focus.xml qs2.xml qs3.xml; do
             curl -s "https://purge.jsdelivr.net/gh/boxiaoyi/rmrp-rss@main/$f" || true
           done

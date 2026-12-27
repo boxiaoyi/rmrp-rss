@@ -7,7 +7,7 @@
   </head>
   <body>
     <outline text="公考极简3源" title="公考极简3源">
-      <outline text="人民锐评" title="人民锐评" type="rss" xmlUrl="https://fastly.jsdelivr.net/gh/boxiaoyi/rmrp-rss@main/lite/rmrp.xml"/>
+      <outline text="人民锐评" title="人民锐评" type="rss" xmlUrl="https://fastly.jsdelivr.net/gh/boxiaoyi/rmrp-rss@main/lite/rmrp2.xml"/>
       <outline text="人民日报评论·精选栏目" title="人民日报评论·精选栏目" type="rss" xmlUrl="https://fastly.jsdelivr.net/gh/boxiaoyi/rmrp-rss@main/lite/rmrb_focus.xml"/>
       <outline text="求是网评" title="求是网评" type="rss" xmlUrl="https://fastly.jsdelivr.net/gh/boxiaoyi/rmrp-rss@main/lite/qs3.xml"/>
     </outline>
