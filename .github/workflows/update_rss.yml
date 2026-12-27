@@ -69,9 +69,10 @@ jobs:
           cp zjxc.xml          lite/zjxc.xml
           cp rmrb_comment.xml  lite/rmrb_comment.xml
           cp rmrb_focus.xml    lite/rmrb_focus.xml
-          # qs 用 qs2.xml：lite/qs_comment.xml / lite/qs.xml 都被 CDN 缓存节点锁死
+          # qs 用 qs3.xml：lite/qs_comment.xml / lite/qs.xml / lite/qs2.xml 都被 CDN 缓存节点锁死
           # （@main / @sha / ?v= 三种写法都只返回旧内容），换全新路径才能回源
-          cp qs2.xml           lite/qs2.xml
+          # qs3 由修复后的 qs_comment_rss.py 生成，段首 &emsp; 已转真实空白，避免阅读器显示字面字母
+          cp qs2.xml           lite/qs3.xml
           ls -l lite/
 
       - name: 提交回仓库
@@ -86,6 +87,6 @@ jobs:
       - name: 刷新 jsDelivr 缓存
         if: success()
         run: |
-          for f in rmrp.xml zjxc.xml rmrb_comment.xml rmrb_focus.xml qs2.xml; do
+          for f in rmrp.xml zjxc.xml rmrb_comment.xml rmrb_focus.xml qs2.xml qs3.xml; do
             curl -s "https://purge.jsdelivr.net/gh/boxiaoyi/rmrp-rss@main/$f" || true
           done
