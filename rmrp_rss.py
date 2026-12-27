@@ -73,17 +73,19 @@ def fetch_api_items(limit=30):
         dm = re.search(r'(20\d\d-\d\d-\d\d)', a.get("date", "") or "")
         if dm:
             date = dm.group(1)
-        # 正文
+        # 正文（详情接口偶发限流/抖动，重试 3 次；仍空则不输出该条，避免空 description 让阅读器解析失败）
         desc = ""
-        try:
-            det = get_json(API_DETAIL % aid)
-            item = det.get("item", {})
-            content = item.get("content", "") or ""
-            if content:
-                desc = content
-            time.sleep(0.15)
-        except Exception as e:
-            print("  [warn] 详情失败 %s -> %s" % (aid, e))
+        for attempt in range(3):
+            try:
+                det = get_json(API_DETAIL % aid)
+                item = det.get("item", {})
+                content = item.get("content", "") or ""
+                if content:
+                    desc = content
+                    break
+            except Exception as e:
+                print("  [warn] 详情失败 %s -> %s" % (aid, e))
+            time.sleep(0.3 * (attempt + 1))
         if not desc:
             desc = a.get("summary") or ""
         link = a.get("shareUrl") or a.get("externalUrl") or "http://app.people.cn/h5/topic/subject_normal/%s" % API_TOPIC
@@ -177,6 +179,9 @@ def build_rss():
            '<description>人民网+ App「人民锐评」话题 + 观点频道栏目（含全文正文）</description>',
            '<image><url>%s</url></image>' % ICON]
     for it in items:
+        if not (it.get("desc") or "").strip():
+            print("  [skip] 空正文，跳过: %s" % (it.get("title", "")[:40]))
+            continue
         out.append('<item>')
         out.append('<title>%s</title>' % esc(it["title"]))
         out.append('<link>%s</link>' % esc(it["link"]))
